@@ -1,0 +1,63 @@
+{
+  "audioFile": "titus.m4a",
+  "chapters": {
+    "1": {
+      "verses": [
+        { "number": 1, "start": 3 },
+        { "number": 2, "start": 13 },
+        { "number": 3, "start": 18 },
+        { "number": 4, "start": 27 },
+        { "number": 5, "start": 35 },
+        { "number": 6, "start": 44 },
+        { "number": 7, "start": 50 },
+        { "number": 8, "start": 61 },
+        { "number": 9, "start": 67 },
+        { "number": 10, "start": 77 },
+        { "number": 11, "start": 82 },
+        { "number": 12, "start": 92 },
+        { "number": 13, "start": 101 },
+        { "number": 14, "start": 108 },
+        { "number": 15, "start": 116 },
+        { "number": 16, "start": 121 }
+      ]
+    },
+    "2": {
+      "verses": [
+        { "number": 1, "start": 133 },
+        { "number": 2, "start": 137 },
+        { "number": 3, "start": 145 },
+        { "number": 4, "start": 152 },
+        { "number": 5, "start": 159 },
+        { "number": 6, "start": 167 },
+        { "number": 7, "start": 169 },
+        { "number": 8, "start": 177 },
+        { "number": 9, "start": 187 },
+        { "number": 10, "start": 194 },
+        { "number": 11, "start": 202 },
+        { "number": 12, "start": 205 },
+        { "number": 13, "start": 213 },
+        { "number": 14, "start": 221 },
+        { "number": 15, "start": 229 }
+      ]
+    },
+    "3": {
+      "verses": [
+        { "number": 1, "start": 240 },
+        { "number": 2, "start": 246 },
+        { "number": 3, "start": 252 },
+        { "number": 4, "start": 263 },
+        { "number": 5, "start": 268 },
+        { "number": 6, "start": 279 },
+        { "number": 7, "start": 284 },
+        { "number": 8, "start": 293 },
+        { "number": 9, "start": 302 },
+        { "number": 10, "start": 307 },
+        { "number": 11, "start": 315 },
+        { "number": 12, "start": 320 },
+        { "number": 13, "start": 330 },
+        { "number": 14, "start": 337 },
+        { "number": 15, "start": 343 }
+      ]
+    }
+  }
+}
