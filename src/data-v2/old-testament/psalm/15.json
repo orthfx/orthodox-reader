@@ -1,0 +1,33 @@
+{
+  "testament": "old",
+  "book": "psalm",
+  "bookName": "Psalms",
+  "chapter": 15,
+  "verses": [
+    {
+      "number": 1,
+      "text": "LORD, who may abide in Your tabernacle? Who may dwell in Your holy hill?"
+    },
+    {
+      "number": 2,
+      "text": "He who walks uprightly, And works righteousness, And speaks the truth in his heart;"
+    },
+    {
+      "number": 3,
+      "text": "He who does not backbite with his tongue, Nor does evil to his neighbor, Nor does he take up a reproach against his friend;"
+    },
+    {
+      "number": 4,
+      "text": "In whose eyes a vile person is despised, But he honors those who fear the LORD; He who swears to his own hurt and does not change;"
+    },
+    {
+      "number": 5,
+      "text": "He who does not put out his money at usury, Nor does he take a bribe against the innocent. He who does these things shall never be moved."
+    }
+  ],
+  "metadata": {
+    "verseCount": 5,
+    "hasAudio": false,
+    "lastModified": "2025-10-19T22:15:17.620Z"
+  }
+}

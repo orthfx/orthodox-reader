@@ -1,0 +1,25 @@
+{
+  "testament": "old",
+  "book": "psalm",
+  "bookName": "Psalms",
+  "chapter": 134,
+  "verses": [
+    {
+      "number": 1,
+      "text": "Behold, bless the LORD, All you servants of the LORD, Who by night stand in the house of the LORD!"
+    },
+    {
+      "number": 2,
+      "text": "Lift up your hands in the sanctuary, And bless the LORD."
+    },
+    {
+      "number": 3,
+      "text": "The LORD who made heaven and earth Bless you from Zion!"
+    }
+  ],
+  "metadata": {
+    "verseCount": 3,
+    "hasAudio": false,
+    "lastModified": "2025-10-19T22:15:17.675Z"
+  }
+}

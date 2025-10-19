@@ -1,0 +1,45 @@
+{
+  "testament": "old",
+  "book": "psalm",
+  "bookName": "Psalms",
+  "chapter": 82,
+  "verses": [
+    {
+      "number": 1,
+      "text": "God stands in the congregation of the mighty; He judges among the gods."
+    },
+    {
+      "number": 2,
+      "text": "How long will you judge unjustly, And show partiality to the wicked?Selah"
+    },
+    {
+      "number": 3,
+      "text": "Defend the poor and fatherless; Do justice to the afflicted and needy."
+    },
+    {
+      "number": 4,
+      "text": "Deliver the poor and needy; Free them from the hand of the wicked."
+    },
+    {
+      "number": 5,
+      "text": "They do not know, nor do they understand; They walk about in darkness; All the foundations of the earth are unstable."
+    },
+    {
+      "number": 6,
+      "text": "I said, \"You are gods, And all of you are children of the Most High."
+    },
+    {
+      "number": 7,
+      "text": "But you shall die like men, And fall like one of the princes.\""
+    },
+    {
+      "number": 8,
+      "text": "Arise, O God, judge the earth; For You shall inherit all nations."
+    }
+  ],
+  "metadata": {
+    "verseCount": 8,
+    "hasAudio": false,
+    "lastModified": "2025-10-19T22:15:17.652Z"
+  }
+}

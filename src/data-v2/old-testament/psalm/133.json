@@ -1,0 +1,25 @@
+{
+  "testament": "old",
+  "book": "psalm",
+  "bookName": "Psalms",
+  "chapter": 133,
+  "verses": [
+    {
+      "number": 1,
+      "text": "Behold, how good and how pleasant it is For brethren to dwell together in unity!"
+    },
+    {
+      "number": 2,
+      "text": "It is like the precious oil upon the head, Running down on the beard, The beard of Aaron, Running down on the edge of his garments."
+    },
+    {
+      "number": 3,
+      "text": "It is like the dew of Hermon, Descending upon the mountains of Zion; For there the LORD commanded the blessing-- Life forevermore."
+    }
+  ],
+  "metadata": {
+    "verseCount": 3,
+    "hasAudio": false,
+    "lastModified": "2025-10-19T22:15:17.675Z"
+  }
+}
