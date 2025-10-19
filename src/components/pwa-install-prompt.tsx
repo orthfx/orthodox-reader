@@ -29,10 +29,18 @@ export function PWAInstallPrompt() {
     // Listen for the beforeinstallprompt event
     const handler = (e: Event) => {
       e.preventDefault();
+      console.log('PWA: beforeinstallprompt event fired');
       setDeferredPrompt(e as BeforeInstallPromptEvent);
     };
 
     window.addEventListener('beforeinstallprompt', handler);
+
+    // Debug logging
+    console.log('PWA Install Prompt state:', {
+      isStandalone,
+      isDismissed: !!dismissed,
+      userAgent: navigator.userAgent
+    });
 
     return () => {
       window.removeEventListener('beforeinstallprompt', handler);

@@ -1,4 +1,4 @@
-import { Settings as SettingsIcon } from "lucide-react"
+import { Settings as SettingsIcon, RotateCcw } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -6,9 +6,29 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { useSettings } from "@/components/settings-provider"
+import { useNavigate } from "react-router-dom"
 
 export function SettingsToggle() {
   const { settings, updateSetting } = useSettings()
+  const navigate = useNavigate()
+
+  const handleResetApp = () => {
+    if (confirm('Reset app and clear all data? This will clear your reading position, settings, and preferences.')) {
+      // Clear localStorage
+      localStorage.clear()
+
+      // Clear all caches to reset PWA state
+      if ('caches' in window) {
+        caches.keys().then(names => {
+          names.forEach(name => caches.delete(name))
+        })
+      }
+
+      // Navigate and reload
+      navigate('/')
+      window.location.reload()
+    }
+  }
 
   return (
     <DropdownMenu>
@@ -108,6 +128,19 @@ export function SettingsToggle() {
               checked={settings.retainCrossrefs}
               onChange={(checked) => updateSetting('retainCrossrefs', checked)}
             />
+          </div>
+
+          {/* Reset App */}
+          <div className="pt-3 border-t">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={handleResetApp}
+              className="w-full text-destructive hover:text-destructive hover:bg-destructive/10"
+            >
+              <RotateCcw className="w-4 h-4 mr-2" />
+              Reset App & Clear Data
+            </Button>
           </div>
         </div>
       </DropdownMenuContent>
