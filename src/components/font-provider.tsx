@@ -1,24 +1,24 @@
-import { createContext, useContext, useEffect, useState } from "react"
+import { createContext, useContext, useEffect, useState } from "react";
 
-type Font = "serif" | "modern" | "sans" | "mono"
+type Font = "serif" | "modern" | "sans" | "mono";
 
 type FontProviderProps = {
-  children: React.ReactNode
-  defaultFont?: Font
-  storageKey?: string
-}
+  children: React.ReactNode;
+  defaultFont?: Font;
+  storageKey?: string;
+};
 
 type FontProviderState = {
-  font: Font
-  setFont: (font: Font) => void
-}
+  font: Font;
+  setFont: (font: Font) => void;
+};
 
 const initialState: FontProviderState = {
   font: "modern",
   setFont: () => null,
-}
+};
 
-const FontProviderContext = createContext<FontProviderState>(initialState)
+const FontProviderContext = createContext<FontProviderState>(initialState);
 
 export function FontProvider({
   children,
@@ -27,36 +27,35 @@ export function FontProvider({
   ...props
 }: FontProviderProps) {
   const [font, setFont] = useState<Font>(
-    () => (localStorage.getItem(storageKey) as Font) || defaultFont
-  )
+    () => (localStorage.getItem(storageKey) as Font) || defaultFont,
+  );
 
   useEffect(() => {
-    const root = window.document.documentElement
+    const root = window.document.documentElement;
 
-    root.classList.remove("font-serif", "font-modern", "font-sans", "font-mono")
-    root.classList.add(`font-${font}`)
-  }, [font])
+    root.classList.remove("font-serif", "font-modern", "font-sans", "font-mono");
+    root.classList.add(`font-${font}`);
+  }, [font]);
 
   const value = {
     font,
     setFont: (font: Font) => {
-      localStorage.setItem(storageKey, font)
-      setFont(font)
+      localStorage.setItem(storageKey, font);
+      setFont(font);
     },
-  }
+  };
 
   return (
     <FontProviderContext.Provider {...props} value={value}>
       {children}
     </FontProviderContext.Provider>
-  )
+  );
 }
 
 export const useFont = () => {
-  const context = useContext(FontProviderContext)
+  const context = useContext(FontProviderContext);
 
-  if (context === undefined)
-    throw new Error("useFont must be used within a FontProvider")
+  if (context === undefined) throw new Error("useFont must be used within a FontProvider");
 
-  return context
-}
+  return context;
+};

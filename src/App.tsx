@@ -1,9 +1,9 @@
-import { Routes, Route } from "react-router-dom"
-import { ThemeProvider } from "@/components/theme-provider"
-import { FontProvider } from "@/components/font-provider"
-import { SettingsProvider } from "@/components/settings-provider"
-import Home from "./pages/Home"
-import ChapterView from "./pages/ChapterView"
+import { Routes, Route } from "react-router-dom";
+import { ThemeProvider } from "@/components/theme-provider";
+import { FontProvider } from "@/components/font-provider";
+import { SettingsProvider } from "@/components/settings-provider";
+import Home from "./pages/Home";
+import ChapterView from "./pages/ChapterView";
 
 function App() {
   return (
@@ -20,7 +20,7 @@ function App() {
         </SettingsProvider>
       </FontProvider>
     </ThemeProvider>
-  )
+  );
 }
 
-export default App
+export default App;

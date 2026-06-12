@@ -1,34 +1,38 @@
-import { Settings as SettingsIcon, RotateCcw } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { Settings as SettingsIcon, RotateCcw } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { useSettings } from "@/components/settings-provider"
-import { useNavigate } from "react-router-dom"
+} from "@/components/ui/dropdown-menu";
+import { useSettings } from "@/components/settings-provider";
+import { useNavigate } from "react-router-dom";
 
 export function SettingsToggle() {
-  const { settings, updateSetting } = useSettings()
-  const navigate = useNavigate()
+  const { settings, updateSetting } = useSettings();
+  const navigate = useNavigate();
 
   const handleResetApp = () => {
-    if (confirm('Reset app and clear all data? This will clear your reading position, settings, and preferences.')) {
+    if (
+      confirm(
+        "Reset app and clear all data? This will clear your reading position, settings, and preferences.",
+      )
+    ) {
       // Clear localStorage
-      localStorage.clear()
+      localStorage.clear();
 
       // Clear all caches to reset PWA state
-      if ('caches' in window) {
-        caches.keys().then(names => {
-          names.forEach(name => caches.delete(name))
-        })
+      if ("caches" in window) {
+        caches.keys().then((names) => {
+          names.forEach((name) => caches.delete(name));
+        });
       }
 
       // Navigate and reload
-      navigate('/')
-      window.location.reload()
+      navigate("/");
+      window.location.reload();
     }
-  }
+  };
 
   return (
     <DropdownMenu>
@@ -46,37 +50,37 @@ export function SettingsToggle() {
             <SettingItem
               label="Red Letter"
               checked={settings.redLetter}
-              onChange={(checked) => updateSetting('redLetter', checked)}
+              onChange={(checked) => updateSetting("redLetter", checked)}
             />
             <SettingItem
               label="Headings"
               checked={settings.headings}
-              onChange={(checked) => updateSetting('headings', checked)}
+              onChange={(checked) => updateSetting("headings", checked)}
             />
             <SettingItem
               label="Verse Numbers"
               checked={settings.verseNumbers}
-              onChange={(checked) => updateSetting('verseNumbers', checked)}
+              onChange={(checked) => updateSetting("verseNumbers", checked)}
             />
             <SettingItem
               label="Footnotes"
               checked={settings.footnotes}
-              onChange={(checked) => updateSetting('footnotes', checked)}
+              onChange={(checked) => updateSetting("footnotes", checked)}
             />
             <SettingItem
               label="Crossrefs"
               checked={settings.crossrefs}
-              onChange={(checked) => updateSetting('crossrefs', checked)}
+              onChange={(checked) => updateSetting("crossrefs", checked)}
             />
             <SettingItem
               label="Personal Notes"
               checked={settings.personalNotes}
-              onChange={(checked) => updateSetting('personalNotes', checked)}
+              onChange={(checked) => updateSetting("personalNotes", checked)}
             />
             <SettingItem
               label="My Highlights"
               checked={settings.myHighlights}
-              onChange={(checked) => updateSetting('myHighlights', checked)}
+              onChange={(checked) => updateSetting("myHighlights", checked)}
             />
           </div>
 
@@ -86,22 +90,22 @@ export function SettingsToggle() {
             <SettingItem
               label="Book Illustrations"
               checked={settings.bookIllustrations}
-              onChange={(checked) => updateSetting('bookIllustrations', checked)}
+              onChange={(checked) => updateSetting("bookIllustrations", checked)}
             />
             <SettingItem
               label="Justified Text"
               checked={settings.justifiedText}
-              onChange={(checked) => updateSetting('justifiedText', checked)}
+              onChange={(checked) => updateSetting("justifiedText", checked)}
             />
             <SettingItem
               label="Verse-by-Verse"
               checked={settings.verseByVerse}
-              onChange={(checked) => updateSetting('verseByVerse', checked)}
+              onChange={(checked) => updateSetting("verseByVerse", checked)}
             />
             <SettingItem
               label="Infinite Scrolling"
               checked={settings.infiniteScrolling}
-              onChange={(checked) => updateSetting('infiniteScrolling', checked)}
+              onChange={(checked) => updateSetting("infiniteScrolling", checked)}
             />
           </div>
 
@@ -111,22 +115,22 @@ export function SettingsToggle() {
             <SettingItem
               label="Retain Headings"
               checked={settings.retainHeadings}
-              onChange={(checked) => updateSetting('retainHeadings', checked)}
+              onChange={(checked) => updateSetting("retainHeadings", checked)}
             />
             <SettingItem
               label="Retain Verse Numbers"
               checked={settings.retainVerseNumbers}
-              onChange={(checked) => updateSetting('retainVerseNumbers', checked)}
+              onChange={(checked) => updateSetting("retainVerseNumbers", checked)}
             />
             <SettingItem
               label="Retain Footnotes"
               checked={settings.retainFootnotes}
-              onChange={(checked) => updateSetting('retainFootnotes', checked)}
+              onChange={(checked) => updateSetting("retainFootnotes", checked)}
             />
             <SettingItem
               label="Retain Crossrefs"
               checked={settings.retainCrossrefs}
-              onChange={(checked) => updateSetting('retainCrossrefs', checked)}
+              onChange={(checked) => updateSetting("retainCrossrefs", checked)}
             />
           </div>
 
@@ -145,7 +149,7 @@ export function SettingsToggle() {
         </div>
       </DropdownMenuContent>
     </DropdownMenu>
-  )
+  );
 }
 
 function SettingItem({
@@ -153,9 +157,9 @@ function SettingItem({
   checked,
   onChange,
 }: {
-  label: string
-  checked: boolean
-  onChange: (checked: boolean) => void
+  label: string;
+  checked: boolean;
+  onChange: (checked: boolean) => void;
 }) {
   return (
     <label className="flex items-center justify-between cursor-pointer group">
@@ -167,5 +171,5 @@ function SettingItem({
         className="w-5 h-5 rounded border-2 border-input bg-background checked:bg-primary checked:border-primary cursor-pointer transition-colors"
       />
     </label>
-  )
+  );
 }

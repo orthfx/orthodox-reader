@@ -1,28 +1,28 @@
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 // Read transcript
-const transcriptPath = path.join(__dirname, 'titus-transcript.txt');
-const transcript = fs.readFileSync(transcriptPath, 'utf-8');
+const transcriptPath = path.join(__dirname, "titus-transcript.txt");
+const transcript = fs.readFileSync(transcriptPath, "utf-8");
 
 // Read verse files
-const titusChapters = [1, 2, 3].map(ch => {
-  const mdxPath = path.join(__dirname, '..', 'src', 'data', 'new-testament', 'titus', `${ch}.mdx`);
-  const content = fs.readFileSync(mdxPath, 'utf-8');
+const titusChapters = [1, 2, 3].map((ch) => {
+  const mdxPath = path.join(__dirname, "..", "src", "data", "new-testament", "titus", `${ch}.mdx`);
+  const content = fs.readFileSync(mdxPath, "utf-8");
 
   const verses = [];
-  const lines = content.split('\n').filter(line => line.trim());
+  const lines = content.split("\n").filter((line) => line.trim());
 
-  lines.forEach(line => {
+  lines.forEach((line) => {
     const match = line.match(/^(\d+)\.\s*(.+)$/);
     if (match) {
       verses.push({
         number: parseInt(match[1]),
-        text: match[2]
+        text: match[2],
       });
     }
   });
@@ -31,12 +31,12 @@ const titusChapters = [1, 2, 3].map(ch => {
 });
 
 // Parse transcript into timestamped chunks
-const transcriptLines = transcript.split('\n');
+const transcriptLines = transcript.split("\n");
 const chunks = [];
 let currentTime = 0;
-let currentText = '';
+let currentText = "";
 
-transcriptLines.forEach(line => {
+transcriptLines.forEach((line) => {
   const timeMatch = line.match(/^(\d{2}):(\d{2})\s+(.+)$/);
   if (timeMatch) {
     if (currentText) {
@@ -47,7 +47,7 @@ transcriptLines.forEach(line => {
     currentTime = minutes * 60 + seconds;
     currentText = timeMatch[3];
   } else {
-    currentText += ' ' + line;
+    currentText += " " + line;
   }
 });
 
@@ -57,9 +57,10 @@ if (currentText) {
 
 // Normalize text for matching (remove punctuation, lowercase)
 function normalize(text) {
-  return text.toLowerCase()
-    .replace(/[,;:.!?—–-]/g, '')
-    .replace(/\s+/g, ' ')
+  return text
+    .toLowerCase()
+    .replace(/[,;:.!?—–-]/g, "")
+    .replace(/\s+/g, " ")
     .trim();
 }
 
@@ -68,12 +69,12 @@ const timingData = { chapters: {} };
 let currentChapter = 1;
 let currentVerse = 1;
 let chunkIndex = 0;
-let fullTranscript = chunks.map(c => normalize(c.text)).join(' ');
+let fullTranscript = chunks.map((c) => normalize(c.text)).join(" ");
 
 titusChapters.forEach(({ chapter, verses }) => {
   timingData.chapters[chapter] = { verses: [] };
 
-  verses.forEach(verse => {
+  verses.forEach((verse) => {
     const verseText = normalize(verse.text);
 
     // Find this verse text in the transcript
@@ -88,7 +89,7 @@ titusChapters.forEach(({ chapter, verses }) => {
         if (charCount + chunkLen > startPos) {
           timingData.chapters[chapter].verses.push({
             number: verse.number,
-            start: chunks[i].time
+            start: chunks[i].time,
           });
           chunkIndex = i;
           break;
@@ -103,9 +104,9 @@ titusChapters.forEach(({ chapter, verses }) => {
 });
 
 // Output JSON
-const outputPath = path.join(__dirname, '..', 'public', 'audio-timings', 'titus.json');
+const outputPath = path.join(__dirname, "..", "public", "audio-timings", "titus.json");
 fs.mkdirSync(path.dirname(outputPath), { recursive: true });
 fs.writeFileSync(outputPath, JSON.stringify(timingData, null, 2));
 
-console.log('Timing data generated:', outputPath);
+console.log("Timing data generated:", outputPath);
 console.log(JSON.stringify(timingData, null, 2));

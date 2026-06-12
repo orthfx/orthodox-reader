@@ -4,11 +4,7 @@ interface LogoProps {
 
 export function Logo({ className = "w-32 h-32" }: LogoProps) {
   return (
-    <svg
-      viewBox="0 0 512 512"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-    >
+    <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" className={className}>
       <path
         fill="none"
         stroke="currentColor"

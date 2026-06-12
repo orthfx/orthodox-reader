@@ -7,16 +7,16 @@
  * with support for annotations, cross-references, and metadata.
  */
 
-import fs from 'fs'
-import path from 'path'
-import { fileURLToPath } from 'url'
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
 
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = path.dirname(__filename)
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
-const PROJECT_ROOT = path.join(__dirname, '..')
-const DATA_DIR = path.join(PROJECT_ROOT, 'src', 'data')
-const OUTPUT_DIR = path.join(PROJECT_ROOT, 'src', 'data-v2')
+const PROJECT_ROOT = path.join(__dirname, "..");
+const DATA_DIR = path.join(PROJECT_ROOT, "src", "data");
+const OUTPUT_DIR = path.join(PROJECT_ROOT, "src", "data-v2");
 
 // Inline book data (to avoid TypeScript import issues)
 const BIBLE_BOOKS = {
@@ -66,7 +66,7 @@ const BIBLE_BOOKS = {
     { key: "zephaniah", name: "Zephaniah", chapters: 3 },
     { key: "haggai", name: "Haggai", chapters: 2 },
     { key: "zechariah", name: "Zechariah", chapters: 14 },
-    { key: "malachi", name: "Malachi", chapters: 4 }
+    { key: "malachi", name: "Malachi", chapters: 4 },
   ],
   new: [
     { key: "matthew", name: "Matthew", chapters: 28 },
@@ -95,131 +95,131 @@ const BIBLE_BOOKS = {
     { key: "2-john", name: "2 John", chapters: 1 },
     { key: "3-john", name: "3 John", chapters: 1 },
     { key: "jude", name: "Jude", chapters: 1 },
-    { key: "revelation", name: "Revelation", chapters: 22 }
-  ]
-}
+    { key: "revelation", name: "Revelation", chapters: 22 },
+  ],
+};
 
 /**
  * Parse MDX file into verses
  */
 function parseMDX(content) {
-  const lines = content.split('\n')
-  const verses = []
+  const lines = content.split("\n");
+  const verses = [];
 
   for (const line of lines) {
-    const trimmed = line.trim()
-    if (!trimmed) continue
+    const trimmed = line.trim();
+    if (!trimmed) continue;
 
     // Match verse pattern: "1. Text here"
-    const match = trimmed.match(/^(\d+)\.\s+(.+)$/)
+    const match = trimmed.match(/^(\d+)\.\s+(.+)$/);
     if (match) {
-      const [, numberStr, text] = match
+      const [, numberStr, text] = match;
       verses.push({
         number: parseInt(numberStr, 10),
-        text: text.trim()
-      })
+        text: text.trim(),
+      });
     }
   }
 
-  return verses
+  return verses;
 }
 
 /**
  * Convert MDX file to V2 JSON format
  */
 function convertToV2(mdxPath, testament, bookKey, bookName, chapterNum) {
-  const content = fs.readFileSync(mdxPath, 'utf-8')
-  const verses = parseMDX(content)
+  const content = fs.readFileSync(mdxPath, "utf-8");
+  const verses = parseMDX(content);
 
   // Check if audio exists
-  const audioTimingsPath = path.join(PROJECT_ROOT, 'public', 'audio-timings', `${bookKey}.json`)
-  const hasAudio = fs.existsSync(audioTimingsPath)
+  const audioTimingsPath = path.join(PROJECT_ROOT, "public", "audio-timings", `${bookKey}.json`);
+  const hasAudio = fs.existsSync(audioTimingsPath);
 
   const chapterData = {
     testament,
     book: bookKey,
     bookName,
     chapter: chapterNum,
-    verses: verses.map(v => ({
+    verses: verses.map((v) => ({
       number: v.number,
-      text: v.text
+      text: v.text,
     })),
     metadata: {
       verseCount: verses.length,
       hasAudio,
-      lastModified: new Date().toISOString()
-    }
-  }
+      lastModified: new Date().toISOString(),
+    },
+  };
 
-  return chapterData
+  return chapterData;
 }
 
 /**
  * Main migration function
  */
 function migrate() {
-  console.log('🔄 Starting MDX → JSON migration...\n')
+  console.log("🔄 Starting MDX → JSON migration...\n");
 
   // Create output directory
   if (fs.existsSync(OUTPUT_DIR)) {
-    fs.rmSync(OUTPUT_DIR, { recursive: true })
+    fs.rmSync(OUTPUT_DIR, { recursive: true });
   }
-  fs.mkdirSync(OUTPUT_DIR, { recursive: true })
+  fs.mkdirSync(OUTPUT_DIR, { recursive: true });
 
-  let totalFiles = 0
-  let totalVerses = 0
+  let totalFiles = 0;
+  let totalVerses = 0;
 
   // Process each testament
-  for (const testament of ['old', 'new']) {
-    const testamentDir = path.join(DATA_DIR, `${testament}-testament`)
-    if (!fs.existsSync(testamentDir)) continue
+  for (const testament of ["old", "new"]) {
+    const testamentDir = path.join(DATA_DIR, `${testament}-testament`);
+    if (!fs.existsSync(testamentDir)) continue;
 
-    const outputTestamentDir = path.join(OUTPUT_DIR, `${testament}-testament`)
-    fs.mkdirSync(outputTestamentDir, { recursive: true })
+    const outputTestamentDir = path.join(OUTPUT_DIR, `${testament}-testament`);
+    fs.mkdirSync(outputTestamentDir, { recursive: true });
 
     // Get all books in this testament
-    const books = BIBLE_BOOKS[testament]
+    const books = BIBLE_BOOKS[testament];
 
     for (const book of books) {
-      const bookDir = path.join(testamentDir, book.key)
+      const bookDir = path.join(testamentDir, book.key);
       if (!fs.existsSync(bookDir)) {
-        console.log(`⚠️  Skipping ${book.name} (directory not found)`)
-        continue
+        console.log(`⚠️  Skipping ${book.name} (directory not found)`);
+        continue;
       }
 
-      const outputBookDir = path.join(outputTestamentDir, book.key)
-      fs.mkdirSync(outputBookDir, { recursive: true })
+      const outputBookDir = path.join(outputTestamentDir, book.key);
+      fs.mkdirSync(outputBookDir, { recursive: true });
 
       // Process each chapter
       for (let chapterNum = 1; chapterNum <= book.chapters; chapterNum++) {
-        const mdxPath = path.join(bookDir, `${chapterNum}.mdx`)
+        const mdxPath = path.join(bookDir, `${chapterNum}.mdx`);
         if (!fs.existsSync(mdxPath)) {
           // Skip silently - many chapters don't exist yet
-          continue
+          continue;
         }
 
         try {
-          const jsonData = convertToV2(mdxPath, testament, book.key, book.name, chapterNum)
-          const outputPath = path.join(outputBookDir, `${chapterNum}.json`)
+          const jsonData = convertToV2(mdxPath, testament, book.key, book.name, chapterNum);
+          const outputPath = path.join(outputBookDir, `${chapterNum}.json`);
 
-          fs.writeFileSync(outputPath, JSON.stringify(jsonData, null, 2), 'utf-8')
+          fs.writeFileSync(outputPath, JSON.stringify(jsonData, null, 2), "utf-8");
 
-          totalFiles++
-          totalVerses += jsonData.metadata.verseCount
+          totalFiles++;
+          totalVerses += jsonData.metadata.verseCount;
 
-          console.log(`✓ ${book.name} ${chapterNum} (${jsonData.metadata.verseCount} verses)`)
+          console.log(`✓ ${book.name} ${chapterNum} (${jsonData.metadata.verseCount} verses)`);
         } catch (err) {
-          console.error(`✗ Error processing ${book.name} ${chapterNum}:`, err.message)
+          console.error(`✗ Error processing ${book.name} ${chapterNum}:`, err.message);
         }
       }
     }
   }
 
-  console.log(`\n✅ Migration complete!`)
-  console.log(`   Files converted: ${totalFiles}`)
-  console.log(`   Total verses: ${totalVerses}`)
-  console.log(`   Output: ${OUTPUT_DIR}`)
+  console.log(`\n✅ Migration complete!`);
+  console.log(`   Files converted: ${totalFiles}`);
+  console.log(`   Total verses: ${totalVerses}`);
+  console.log(`   Output: ${OUTPUT_DIR}`);
 }
 
 // Run migration
-migrate()
+migrate();

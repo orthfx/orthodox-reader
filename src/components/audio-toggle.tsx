@@ -1,9 +1,9 @@
-import { Volume2, VolumeX } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { Volume2, VolumeX } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface AudioToggleProps {
-  isVisible: boolean
-  onToggle: () => void
+  isVisible: boolean;
+  onToggle: () => void;
 }
 
 export function AudioToggle({ isVisible, onToggle }: AudioToggleProps) {
@@ -16,5 +16,5 @@ export function AudioToggle({ isVisible, onToggle }: AudioToggleProps) {
       )}
       <span className="sr-only">Toggle audio player</span>
     </Button>
-  )
+  );
 }

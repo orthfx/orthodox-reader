@@ -1,15 +1,15 @@
-import { Type } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { Type } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { useFont } from "@/components/font-provider"
+} from "@/components/ui/dropdown-menu";
+import { useFont } from "@/components/font-provider";
 
 export function FontToggle() {
-  const { setFont } = useFont()
+  const { setFont } = useFont();
 
   return (
     <DropdownMenu>
@@ -20,19 +20,11 @@ export function FontToggle() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={() => setFont("serif")}>
-          Serif
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setFont("modern")}>
-          Modern Serif
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setFont("sans")}>
-          Sans Serif
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setFont("mono")}>
-          Monospace
-        </DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setFont("serif")}>Serif</DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setFont("modern")}>Modern Serif</DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setFont("sans")}>Sans Serif</DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setFont("mono")}>Monospace</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
-  )
+  );
 }

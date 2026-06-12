@@ -1,12 +1,12 @@
-import { useEffect, useState, useRef } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
-import { bibleBooks, getBook } from '@/data/bibleBooks';
-import { BookNavigation } from '@/components/book-navigation';
-import { AudioPlayer } from '@/components/audio-player';
-import { AudioToggle } from '@/components/audio-toggle';
-import { SettingsToggle } from '@/components/settings-toggle';
-import { FontToggle } from '@/components/font-toggle';
-import { ModeToggle } from '@/components/mode-toggle';
+import { useEffect, useState, useRef } from "react";
+import { useParams, useNavigate } from "react-router-dom";
+import { bibleBooks, getBook } from "@/data/bibleBooks";
+import { BookNavigation } from "@/components/book-navigation";
+import { AudioPlayer } from "@/components/audio-player";
+import { AudioToggle } from "@/components/audio-toggle";
+import { SettingsToggle } from "@/components/settings-toggle";
+import { FontToggle } from "@/components/font-toggle";
+import { ModeToggle } from "@/components/mode-toggle";
 
 interface Verse {
   number: number;
@@ -47,18 +47,25 @@ export default function ChapterView() {
   const scrollToVerseAfterLoad = useRef<number | null>(null); // Verse to scroll to after chapter loads
   const isAutoScrolling = useRef(false); // Flag to indicate we're doing an auto-scroll
   const userScrollTimeout = useRef<ReturnType<typeof setTimeout> | null>(null); // Timeout for debouncing user scroll detection
-  const [savedAudioPosition, setSavedAudioPosition] = useState<{time: number, shouldAutoPlay: boolean} | null>(null);
+  const [savedAudioPosition, setSavedAudioPosition] = useState<{
+    time: number;
+    shouldAutoPlay: boolean;
+  } | null>(null);
   const observerTargetBottom = useRef<HTMLDivElement>(null);
   const observerTargetTop = useRef<HTMLDivElement>(null);
   const loadingMore = useRef(false);
   const chapterRefs = useRef<Map<string, HTMLDivElement>>(new Map());
   const isNavigating = useRef(false);
   const containerRef = useRef<HTMLDivElement>(null);
-  const pendingScrollAdjustment = useRef<{ type: 'absolute' | 'add-top', value: number, chapterKey?: string } | null>(null);
+  const pendingScrollAdjustment = useRef<{
+    type: "absolute" | "add-top";
+    value: number;
+    chapterKey?: string;
+  } | null>(null);
 
-  const testamentType = testament === 'old' ? 'old' : 'new';
-  const bookData = getBook(testamentType, book || '');
-  const currentChapter = parseInt(chapter || '1');
+  const testamentType = testament === "old" ? "old" : "new";
+  const bookData = getBook(testamentType, book || "");
+  const currentChapter = parseInt(chapter || "1");
 
   const canGoPrevious = currentChapter > 1;
   const canGoNext = bookData && currentChapter < bookData.totalChapters;
@@ -76,13 +83,12 @@ export default function ChapterView() {
   };
 
   const handleHome = () => {
-    navigate('/');
+    navigate("/");
   };
-
 
   // Get previous chapter/book in sequence
   const getPreviousChapter = (testament: string, bookSlug: string, chapterNum: number) => {
-    const testamentType = testament === 'old' ? 'old' : 'new';
+    const testamentType = testament === "old" ? "old" : "new";
     const currentBook = getBook(testamentType, bookSlug);
 
     if (!currentBook) return null;
@@ -93,17 +99,17 @@ export default function ChapterView() {
     }
 
     // Otherwise, move to previous book
-    const books = testamentType === 'old' ? bibleBooks.oldTestament : bibleBooks.newTestament;
-    const currentIndex = books.findIndex(b => b.slug === bookSlug);
+    const books = testamentType === "old" ? bibleBooks.oldTestament : bibleBooks.newTestament;
+    const currentIndex = books.findIndex((b) => b.slug === bookSlug);
 
     if (currentIndex > 0) {
       // Previous book in same testament
       const prevBook = books[currentIndex - 1];
       return { testament, book: prevBook.slug, chapter: prevBook.totalChapters };
-    } else if (testamentType === 'new') {
+    } else if (testamentType === "new") {
       // Move to Old Testament (last book, last chapter)
       const lastOTBook = bibleBooks.oldTestament[bibleBooks.oldTestament.length - 1];
-      return { testament: 'old', book: lastOTBook.slug, chapter: lastOTBook.totalChapters };
+      return { testament: "old", book: lastOTBook.slug, chapter: lastOTBook.totalChapters };
     }
 
     return null; // Beginning of Bible
@@ -111,7 +117,7 @@ export default function ChapterView() {
 
   // Get next chapter/book in sequence
   const getNextChapter = (testament: string, bookSlug: string, chapterNum: number) => {
-    const testamentType = testament === 'old' ? 'old' : 'new';
+    const testamentType = testament === "old" ? "old" : "new";
     const currentBook = getBook(testamentType, bookSlug);
 
     if (!currentBook) return null;
@@ -122,24 +128,28 @@ export default function ChapterView() {
     }
 
     // Otherwise, move to next book
-    const books = testamentType === 'old' ? bibleBooks.oldTestament : bibleBooks.newTestament;
-    const currentIndex = books.findIndex(b => b.slug === bookSlug);
+    const books = testamentType === "old" ? bibleBooks.oldTestament : bibleBooks.newTestament;
+    const currentIndex = books.findIndex((b) => b.slug === bookSlug);
 
     if (currentIndex < books.length - 1) {
       // Next book in same testament
       const nextBook = books[currentIndex + 1];
       return { testament, book: nextBook.slug, chapter: 1 };
-    } else if (testamentType === 'old') {
+    } else if (testamentType === "old") {
       // Move to New Testament
-      return { testament: 'new', book: bibleBooks.newTestament[0].slug, chapter: 1 };
+      return { testament: "new", book: bibleBooks.newTestament[0].slug, chapter: 1 };
     }
 
     return null; // End of Bible
   };
 
   // Load a specific chapter
-  const loadChapterData = async (testament: string, bookSlug: string, chapterNum: number): Promise<ChapterData | null> => {
-    const testamentType = testament === 'old' ? 'old' : 'new';
+  const loadChapterData = async (
+    testament: string,
+    bookSlug: string,
+    chapterNum: number,
+  ): Promise<ChapterData | null> => {
+    const testamentType = testament === "old" ? "old" : "new";
     const bookData = getBook(testamentType, bookSlug);
 
     if (!bookData) {
@@ -152,11 +162,13 @@ export default function ChapterView() {
         testament,
         book: bookSlug,
         chapter: 1,
-        verses: [{
-          number: 0,
-          text: `This book is coming soon. We're working on adding ${bookData.name} with its ${bookData.totalChapters} chapters.`
-        }],
-        bookName: bookData.name
+        verses: [
+          {
+            number: 0,
+            text: `This book is coming soon. We're working on adding ${bookData.name} with its ${bookData.totalChapters} chapters.`,
+          },
+        ],
+        bookName: bookData.name,
       };
     }
 
@@ -165,16 +177,18 @@ export default function ChapterView() {
     }
 
     try {
-      let testamentPath = testament === 'old' ? 'old-testament' : 'new-testament';
-      if (bookSlug === 'hebrews' && testament === 'new') {
-        testamentPath = 'old-testament';
+      let testamentPath = testament === "old" ? "old-testament" : "new-testament";
+      if (bookSlug === "hebrews" && testament === "new") {
+        testamentPath = "old-testament";
       }
 
       // Dynamic import of MDX file
-      const chapterModule = await import(`@/data/${testamentPath}/${bookSlug}/${chapterNum}.mdx?raw`);
+      const chapterModule = await import(
+        `@/data/${testamentPath}/${bookSlug}/${chapterNum}.mdx?raw`
+      );
       const text = chapterModule.default;
 
-      const lines = text.split('\n').filter((line: string) => line.trim());
+      const lines = text.split("\n").filter((line: string) => line.trim());
       const parsedVerses: Verse[] = [];
 
       lines.forEach((line: string) => {
@@ -182,7 +196,7 @@ export default function ChapterView() {
         if (match) {
           parsedVerses.push({
             number: parseInt(match[1]),
-            text: match[2]
+            text: match[2],
           });
         }
       });
@@ -192,7 +206,7 @@ export default function ChapterView() {
         book: bookSlug,
         chapter: chapterNum,
         verses: parsedVerses,
-        bookName: bookData.name
+        bookName: bookData.name,
       };
     } catch {
       return null;
@@ -202,15 +216,15 @@ export default function ChapterView() {
   // Keyboard navigation
   useEffect(() => {
     const handleKeyPress = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowLeft' && canGoPrevious) {
+      if (e.key === "ArrowLeft" && canGoPrevious) {
         handlePrevious();
-      } else if (e.key === 'ArrowRight' && canGoNext) {
+      } else if (e.key === "ArrowRight" && canGoNext) {
         handleNext();
       }
     };
 
-    window.addEventListener('keydown', handleKeyPress);
-    return () => window.removeEventListener('keydown', handleKeyPress);
+    window.addEventListener("keydown", handleKeyPress);
+    return () => window.removeEventListener("keydown", handleKeyPress);
   }, [currentChapter, bookData]);
 
   // Initial load and URL change
@@ -226,7 +240,7 @@ export default function ChapterView() {
       const currentData = await loadChapterData(testament!, book, currentChapter);
 
       if (!currentData) {
-        setError('Chapter not found');
+        setError("Chapter not found");
         setLoading(false);
         isNavigating.current = false;
         return;
@@ -234,15 +248,19 @@ export default function ChapterView() {
 
       // Only load ±1 chapter to keep things light
       let prevInfo = getPreviousChapter(testament!, book, currentChapter);
-      const prevData = prevInfo ? await loadChapterData(prevInfo.testament, prevInfo.book, prevInfo.chapter) : null;
+      const prevData = prevInfo
+        ? await loadChapterData(prevInfo.testament, prevInfo.book, prevInfo.chapter)
+        : null;
 
       let nextInfo = getNextChapter(testament!, book, currentChapter);
-      const nextData = nextInfo ? await loadChapterData(nextInfo.testament, nextInfo.book, nextInfo.chapter) : null;
+      const nextData = nextInfo
+        ? await loadChapterData(nextInfo.testament, nextInfo.book, nextInfo.chapter)
+        : null;
 
       const newChapters = [
         ...(prevData ? [prevData] : []),
         currentData,
-        ...(nextData ? [nextData] : [])
+        ...(nextData ? [nextData] : []),
       ];
 
       setChapters(newChapters);
@@ -259,7 +277,9 @@ export default function ChapterView() {
             scrollToVerseAfterLoad.current = null; // Clear the flag
 
             const chapterKey = `${testament}::${book}::${currentChapter}`;
-            const verseElement = document.querySelector(`[data-chapter-key="${chapterKey}"][data-verse="${verseNum}"]`);
+            const verseElement = document.querySelector(
+              `[data-chapter-key="${chapterKey}"][data-verse="${verseNum}"]`,
+            );
 
             if (verseElement) {
               const headerOffset = 100;
@@ -268,7 +288,7 @@ export default function ChapterView() {
 
               window.scrollTo({
                 top: offsetPosition,
-                behavior: 'instant'
+                behavior: "instant",
               });
             }
           } else {
@@ -282,7 +302,7 @@ export default function ChapterView() {
 
               window.scrollTo({
                 top: targetTop,
-                behavior: 'instant'
+                behavior: "instant",
               });
             }
           }
@@ -303,12 +323,20 @@ export default function ChapterView() {
           loadingMore.current = true;
 
           const lastChapter = chapters[chapters.length - 1];
-          const nextInfo = getNextChapter(lastChapter.testament, lastChapter.book, lastChapter.chapter);
+          const nextInfo = getNextChapter(
+            lastChapter.testament,
+            lastChapter.book,
+            lastChapter.chapter,
+          );
 
           if (nextInfo) {
-            const nextData = await loadChapterData(nextInfo.testament, nextInfo.book, nextInfo.chapter);
+            const nextData = await loadChapterData(
+              nextInfo.testament,
+              nextInfo.book,
+              nextInfo.chapter,
+            );
             if (nextData) {
-              setChapters(prev => {
+              setChapters((prev) => {
                 const updated = [...prev, nextData];
                 // Keep max 7 chapters, remove from top to preserve scroll
                 if (updated.length > 7) {
@@ -320,8 +348,8 @@ export default function ChapterView() {
 
                   // Store the adjustment to be applied after React updates DOM
                   pendingScrollAdjustment.current = {
-                    type: 'absolute',
-                    value: scrollBefore - firstElHeight
+                    type: "absolute",
+                    value: scrollBefore - firstElHeight,
                   };
 
                   return updated.slice(-7);
@@ -334,7 +362,7 @@ export default function ChapterView() {
           loadingMore.current = false;
         }
       },
-      { rootMargin: '600px' }
+      { rootMargin: "600px" },
     );
 
     // Top observer - load previous chapters
@@ -344,24 +372,32 @@ export default function ChapterView() {
           loadingMore.current = true;
 
           const firstChapter = chapters[0];
-          const prevInfo = getPreviousChapter(firstChapter.testament, firstChapter.book, firstChapter.chapter);
+          const prevInfo = getPreviousChapter(
+            firstChapter.testament,
+            firstChapter.book,
+            firstChapter.chapter,
+          );
 
           if (prevInfo) {
-            const prevData = await loadChapterData(prevInfo.testament, prevInfo.book, prevInfo.chapter);
+            const prevData = await loadChapterData(
+              prevInfo.testament,
+              prevInfo.book,
+              prevInfo.chapter,
+            );
             if (prevData) {
               // Store scroll position before adding
               const scrollBefore = window.pageYOffset;
 
-              setChapters(prev => {
+              setChapters((prev) => {
                 const updated = [prevData, ...prev];
 
                 // We'll need to adjust scroll by the height of the new element
                 // Store current scroll, and we'll add the new element's height after React renders it
                 const newChapterKey = `${prevData.testament}::${prevData.book}::${prevData.chapter}`;
                 pendingScrollAdjustment.current = {
-                  type: 'add-top',
+                  type: "add-top",
                   value: scrollBefore,
-                  chapterKey: newChapterKey
+                  chapterKey: newChapterKey,
                 };
 
                 // Keep max 7 chapters, remove from bottom
@@ -373,7 +409,7 @@ export default function ChapterView() {
           loadingMore.current = false;
         }
       },
-      { rootMargin: '600px' }
+      { rootMargin: "600px" },
     );
 
     if (observerTargetBottom.current) {
@@ -408,12 +444,12 @@ export default function ChapterView() {
         }
 
         if (mostVisibleEntry && maxVisibility > 0.3) {
-          const key = mostVisibleEntry.target.getAttribute('data-chapter-key');
+          const key = mostVisibleEntry.target.getAttribute("data-chapter-key");
           if (key) {
-            const [testamentKey, bookKey, chapterStr] = key.split('::');
+            const [testamentKey, bookKey, chapterStr] = key.split("::");
             const chapterNum = parseInt(chapterStr);
             const chapterData = chapters.find(
-              c => c.testament === testamentKey && c.book === bookKey && c.chapter === chapterNum
+              (c) => c.testament === testamentKey && c.book === bookKey && c.chapter === chapterNum,
             );
             if (chapterData) {
               setCurrentVisibleChapter(chapterData);
@@ -421,7 +457,7 @@ export default function ChapterView() {
               // Update URL without triggering re-load
               const newUrl = `/${testamentKey}/${bookKey}/${chapterNum}`;
               if (window.location.pathname !== newUrl) {
-                window.history.replaceState(null, '', newUrl);
+                window.history.replaceState(null, "", newUrl);
               }
             }
           }
@@ -429,8 +465,8 @@ export default function ChapterView() {
       },
       {
         threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
-        rootMargin: '-80px 0px -80px 0px'
-      }
+        rootMargin: "-80px 0px -80px 0px",
+      },
     );
 
     chapterRefs.current.forEach((ref) => {
@@ -448,10 +484,10 @@ export default function ChapterView() {
       // Use setTimeout to ensure React has committed DOM changes
       setTimeout(() => {
         requestAnimationFrame(() => {
-          if (adjustment.type === 'absolute') {
+          if (adjustment.type === "absolute") {
             // Direct scroll position (used when removing top chapter while scrolling down)
             window.scrollTo(0, adjustment.value);
-          } else if (adjustment.type === 'add-top' && adjustment.chapterKey) {
+          } else if (adjustment.type === "add-top" && adjustment.chapterKey) {
             // Adding chapter on top - need to add its height to current scroll
             const newFirstEl = chapterRefs.current.get(adjustment.chapterKey);
             if (newFirstEl) {
@@ -470,26 +506,33 @@ export default function ChapterView() {
       document.title = `${currentVisibleChapter.bookName} ${currentVisibleChapter.chapter} - Orthodox Bible`;
 
       // Save reading position to localStorage
-      localStorage.setItem('ortho-bible-last-position', JSON.stringify({
-        testament: currentVisibleChapter.testament,
-        book: currentVisibleChapter.book,
-        chapter: currentVisibleChapter.chapter,
-        bookName: currentVisibleChapter.bookName
-      }));
+      localStorage.setItem(
+        "ortho-bible-last-position",
+        JSON.stringify({
+          testament: currentVisibleChapter.testament,
+          book: currentVisibleChapter.book,
+          chapter: currentVisibleChapter.chapter,
+          bookName: currentVisibleChapter.bookName,
+        }),
+      );
     }
   }, [currentVisibleChapter]);
 
   // Load saved audio position on mount
   useEffect(() => {
-    const saved = localStorage.getItem('ortho-bible-audio-position');
+    const saved = localStorage.getItem("ortho-bible-audio-position");
     if (saved) {
       try {
         const position = JSON.parse(saved);
         // Check if this matches the current page we're viewing
-        if (position.book === book && position.testament === testament && position.chapter === currentChapter) {
+        if (
+          position.book === book &&
+          position.testament === testament &&
+          position.chapter === currentChapter
+        ) {
           setSavedAudioPosition({
             time: position.time,
-            shouldAutoPlay: position.isPlaying // Resume playing if it was playing
+            shouldAutoPlay: position.isPlaying, // Resume playing if it was playing
           });
           setAudioPlayerVisible(true); // Show player if we have saved position
           setAudioHasBeenInteracted(true);
@@ -498,7 +541,7 @@ export default function ChapterView() {
           setAudioHasBeenInteracted(true);
         }
       } catch (err) {
-        console.error('Failed to restore audio position:', err);
+        console.error("Failed to restore audio position:", err);
       }
     }
   }, []); // Only run once on mount
@@ -530,14 +573,18 @@ export default function ChapterView() {
     }
 
     loadAudioTimings();
-  }, [currentVisibleChapter?.book, currentVisibleChapter?.testament, currentVisibleChapter?.chapter]);
+  }, [
+    currentVisibleChapter?.book,
+    currentVisibleChapter?.testament,
+    currentVisibleChapter?.chapter,
+  ]);
 
   // Check if ANY book has audio available (for showing audio toggle)
   const [audioAvailable, setAudioAvailable] = useState(false);
   useEffect(() => {
     // Check if titus audio exists (or check for any audio files)
-    fetch('/audio-timings/titus.json')
-      .then(res => setAudioAvailable(res.ok))
+    fetch("/audio-timings/titus.json")
+      .then((res) => setAudioAvailable(res.ok))
       .catch(() => setAudioAvailable(false));
   }, []);
 
@@ -562,14 +609,17 @@ export default function ChapterView() {
 
     // Save audio position to localStorage
     if (audioSourceBook && audioSourceTestament && audioSourceChapter) {
-      localStorage.setItem('ortho-bible-audio-position', JSON.stringify({
-        testament: audioSourceTestament,
-        book: audioSourceBook,
-        chapter: audioSourceChapter,
-        verse: currentVerse,
-        time: currentTime,
-        isPlaying: audioIsPlaying
-      }));
+      localStorage.setItem(
+        "ortho-bible-audio-position",
+        JSON.stringify({
+          testament: audioSourceTestament,
+          book: audioSourceBook,
+          chapter: audioSourceChapter,
+          verse: currentVerse,
+          time: currentTime,
+          isPlaying: audioIsPlaying,
+        }),
+      );
     }
   };
 
@@ -592,20 +642,20 @@ export default function ChapterView() {
 
     const handleKeyDown = (e: KeyboardEvent) => {
       // Only disable on arrow keys and page up/down
-      if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End'].includes(e.key)) {
+      if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"].includes(e.key)) {
         handleUserScroll();
       }
     };
 
     // Listen for actual user scroll events
-    window.addEventListener('wheel', handleUserScroll, { passive: true });
-    window.addEventListener('touchmove', handleUserScroll, { passive: true });
-    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener("wheel", handleUserScroll, { passive: true });
+    window.addEventListener("touchmove", handleUserScroll, { passive: true });
+    window.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      window.removeEventListener('wheel', handleUserScroll);
-      window.removeEventListener('touchmove', handleUserScroll);
-      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener("wheel", handleUserScroll);
+      window.removeEventListener("touchmove", handleUserScroll);
+      window.removeEventListener("keydown", handleKeyDown);
       if (userScrollTimeout.current) {
         clearTimeout(userScrollTimeout.current);
       }
@@ -621,7 +671,9 @@ export default function ChapterView() {
 
     // Find the current verse element
     const chapterKey = `${audioSourceTestament}::${audioSourceBook}::${audioSourceChapter}`;
-    const verseElement = document.querySelector(`[data-chapter-key="${chapterKey}"][data-verse="${currentAudioVerse}"]`);
+    const verseElement = document.querySelector(
+      `[data-chapter-key="${chapterKey}"][data-verse="${currentAudioVerse}"]`,
+    );
 
     if (!verseElement) {
       // Verse element doesn't exist in DOM (scrolled too far away)
@@ -638,8 +690,8 @@ export default function ChapterView() {
       },
       {
         threshold: 0.1, // Consider visible if at least 10% is in viewport
-        rootMargin: '-100px 0px -100px 0px' // Account for header/footer
-      }
+        rootMargin: "-100px 0px -100px 0px", // Account for header/footer
+      },
     );
 
     observer.observe(verseElement);
@@ -656,7 +708,9 @@ export default function ChapterView() {
     if (currentVisibleChapter?.book !== audioSourceBook) return;
 
     const chapterKey = `${audioSourceTestament}::${audioSourceBook}::${audioSourceChapter}`;
-    const verseElement = document.querySelector(`[data-chapter-key="${chapterKey}"][data-verse="${currentAudioVerse}"]`);
+    const verseElement = document.querySelector(
+      `[data-chapter-key="${chapterKey}"][data-verse="${currentAudioVerse}"]`,
+    );
 
     if (verseElement) {
       const headerOffset = 100;
@@ -668,7 +722,7 @@ export default function ChapterView() {
 
       window.scrollTo({
         top: offsetPosition,
-        behavior: 'smooth'
+        behavior: "smooth",
       });
 
       // Clear the auto-scroll flag after animation completes (smooth scroll takes ~500ms)
@@ -676,7 +730,16 @@ export default function ChapterView() {
         isAutoScrolling.current = false;
       }, 600);
     }
-  }, [currentAudioVerse, userWantsTracking, audioPlayerVisible, hasAudio, currentVisibleChapter, audioSourceBook, audioSourceChapter, audioSourceTestament]);
+  }, [
+    currentAudioVerse,
+    userWantsTracking,
+    audioPlayerVisible,
+    hasAudio,
+    currentVisibleChapter,
+    audioSourceBook,
+    audioSourceChapter,
+    audioSourceTestament,
+  ]);
 
   // Resume tracking handler - navigate back to the book with audio
   const handleResumeTracking = () => {
@@ -722,9 +785,9 @@ export default function ChapterView() {
         <div className="max-w-3xl mx-auto px-4 py-4 flex items-center justify-between">
           <div className="w-20" /> {/* Spacer */}
           <BookNavigation
-            currentBookName={currentVisibleChapter?.bookName || bookData?.name || ''}
-            currentTestament={testament || 'new'}
-            currentBook={book || ''}
+            currentBookName={currentVisibleChapter?.bookName || bookData?.name || ""}
+            currentTestament={testament || "new"}
+            currentBook={book || ""}
             currentChapter={currentVisibleChapter?.chapter || currentChapter}
           />
           <div className="flex gap-2">
@@ -742,16 +805,20 @@ export default function ChapterView() {
       </div>
 
       {/* Resume Tracking Button */}
-      {!userWantsTracking && !currentVerseVisible && audioPlayerVisible && currentAudioVerse && audioTimings && (
-        <div className="fixed bottom-32 left-0 right-0 z-30 px-4 flex justify-center">
-          <button
-            onClick={handleResumeTracking}
-            className="px-4 py-2 bg-primary text-primary-foreground rounded-full shadow-lg hover:bg-primary/90 transition-colors text-sm font-medium"
-          >
-            Resume text tracking
-          </button>
-        </div>
-      )}
+      {!userWantsTracking &&
+        !currentVerseVisible &&
+        audioPlayerVisible &&
+        currentAudioVerse &&
+        audioTimings && (
+          <div className="fixed bottom-32 left-0 right-0 z-30 px-4 flex justify-center">
+            <button
+              onClick={handleResumeTracking}
+              className="px-4 py-2 bg-primary text-primary-foreground rounded-full shadow-lg hover:bg-primary/90 transition-colors text-sm font-medium"
+            >
+              Resume text tracking
+            </button>
+          </div>
+        )}
 
       {/* Fixed Audio Player */}
       {audioPlayerVisible && (
@@ -769,7 +836,11 @@ export default function ChapterView() {
                   }
                 }}
                 currentVerse={hasAudio ? currentAudioVerse || undefined : undefined}
-                unavailableMessage={!hasAudio ? `Audio not available for ${currentVisibleChapter?.bookName || 'this book'}` : undefined}
+                unavailableMessage={
+                  !hasAudio
+                    ? `Audio not available for ${currentVisibleChapter?.bookName || "this book"}`
+                    : undefined
+                }
                 initialTime={savedAudioPosition?.time}
                 shouldAutoPlay={savedAudioPosition?.shouldAutoPlay}
               />
@@ -777,7 +848,7 @@ export default function ChapterView() {
               // Show simple message when audio player hasn't been used yet and no audio for current book
               <div className="bg-card border rounded-lg p-4 shadow-lg">
                 <div className="text-center text-muted-foreground text-sm">
-                  Audio not available for {currentVisibleChapter?.bookName || 'this book'}
+                  Audio not available for {currentVisibleChapter?.bookName || "this book"}
                 </div>
               </div>
             )}
@@ -796,9 +867,8 @@ export default function ChapterView() {
 
           // Check if this is the first New Testament chapter after Old Testament
           const prevChapter = index > 0 ? chapters[index - 1] : null;
-          const isTestamentTransition = prevChapter &&
-            prevChapter.testament === 'old' &&
-            chapterData.testament === 'new';
+          const isTestamentTransition =
+            prevChapter && prevChapter.testament === "old" && chapterData.testament === "new";
 
           return (
             <div key={chapterKey}>
@@ -845,7 +915,8 @@ export default function ChapterView() {
                 <div className="space-y-4 reading-text">
                   {chapterData.verses.map((verse) => {
                     // Only highlight if this verse is in the book/chapter that has the audio
-                    const isCurrentAudioVerse = currentAudioVerse === verse.number &&
+                    const isCurrentAudioVerse =
+                      currentAudioVerse === verse.number &&
                       chapterData.book === audioSourceBook &&
                       chapterData.chapter === audioSourceChapter;
 
@@ -855,7 +926,7 @@ export default function ChapterView() {
                         data-chapter-key={chapterKey}
                         data-verse={verse.number}
                         className={`leading-relaxed transition-colors duration-300 ${
-                          isCurrentAudioVerse ? 'bg-accent/50 -mx-2 px-2 py-1 rounded' : ''
+                          isCurrentAudioVerse ? "bg-accent/50 -mx-2 px-2 py-1 rounded" : ""
                         }`}
                       >
                         {verse.number > 0 && (
@@ -863,7 +934,9 @@ export default function ChapterView() {
                             {verse.number}
                           </span>
                         )}
-                        <span className={`text-base sm:text-lg ${verse.number === 0 ? 'italic text-muted-foreground text-center block py-8' : ''}`}>
+                        <span
+                          className={`text-base sm:text-lg ${verse.number === 0 ? "italic text-muted-foreground text-center block py-8" : ""}`}
+                        >
                           {verse.text}
                         </span>
                       </p>

@@ -1,6 +1,6 @@
 # Orthodox Reader
 
-A minimal, mobile-first Bible reading application featuring continuous scroll, synchronized audio narration, and a distraction-free reading experience. Built with React, TypeScript, and Tailwind CSS.
+A minimal, mobile-first Bible reading application featuring continuous scroll, synchronized audio narration, and a distraction-free reading experience. Built with React, TypeScript, Tailwind CSS, Vite+, PWA support, and Tauri.
 
 ## Features
 
@@ -20,12 +20,13 @@ A minimal, mobile-first Bible reading application featuring continuous scroll, s
 ## Tech Stack
 
 - **React 19** with TypeScript
-- **Vite** for build tooling
+- **Vite+ (`vp`)** for unified dev, check, test, build, formatting, linting, and package management
 - **React Router v7** for navigation
 - **Tailwind CSS v4** for styling
 - **Radix UI** for accessible components
 - **vite-plugin-pwa** for Progressive Web App support
 - **Workbox** for service worker and caching strategies
+- **Tauri v2** for desktop and mobile app builds
 - **Intersection Observer API** for scroll tracking
 - **HTML5 Audio API** for synchronized narration
 
@@ -58,6 +59,7 @@ ortho-bible/
 ## Data Format
 
 ### Chapter Text
+
 Bible chapters are stored as MDX files with verses formatted as:
 
 ```
@@ -66,6 +68,7 @@ Bible chapters are stored as MDX files with verses formatted as:
 ```
 
 ### Audio Timings
+
 Audio synchronization data stored as JSON:
 
 ```json
@@ -96,24 +99,53 @@ Audio synchronization data stored as JSON:
 ## Development
 
 ```bash
-npm install
-npm run dev
+vp install
+vp dev
 ```
 
 Visit `http://localhost:5173` to view the app. The PWA service worker is enabled in development mode.
 
-## Building for Production
+## Build targets
+
+This app supports web/PWA, desktop, iOS, and Android build targets.
+
+### Web / PWA
 
 ```bash
-npm run build
-npm run preview
+vp build
+vp preview
 ```
 
-The build process generates:
+The web build process generates:
+
 - Optimized static files in `dist/`
 - Service worker with precaching for offline support
 - Web app manifest for PWA installation
 - Compressed assets with gzip analysis
+
+### Desktop / macOS
+
+```bash
+vp run tauri:desktop:build
+```
+
+### iOS
+
+```bash
+vp run tauri:ios:build
+```
+
+### Android
+
+```bash
+vp run tauri:android:build
+```
+
+## Quality checks
+
+```bash
+vp check
+```
 
 ## Current Status
 
@@ -130,17 +162,20 @@ The build process generates:
 ## PWA Installation
 
 ### Mobile (iOS/Android)
+
 1. Open the app in Safari (iOS) or Chrome (Android)
 2. Tap the install prompt that appears at the bottom
 3. Or use browser's "Add to Home Screen" option
 4. App icon will appear on your home screen
 
 ### Desktop (Chrome/Edge)
+
 1. Look for the install icon in the address bar
 2. Click "Install" when prompted
 3. App opens in its own window
 
 ### Offline Features
+
 - **Bible Text**: Entire Bible cached automatically (CacheFirst strategy, 1 year)
 - **Images**: App icons and images cached for 30 days
 - **Audio Timings**: Synchronization data cached for 30 days
@@ -149,6 +184,7 @@ The build process generates:
 ## Roadmap
 
 ### V2 Data Format
+
 - [ ] Migrate from MDX to JSON format for verse-level addressing
 - [ ] Enable direct verse linking (e.g., `/new/john/3#16`)
 - [ ] Support for cross-references between verses
@@ -156,6 +192,7 @@ The build process generates:
 - [ ] Better structure for search functionality
 
 ### Features
+
 - [ ] Manual audio download for offline listening
 - [ ] Search across all books and chapters
 - [ ] Multiple Bible translations (NKJV, KJV, ESV, etc.)
@@ -168,6 +205,7 @@ The build process generates:
 - [ ] Reading statistics and streaks
 
 ### Technical Improvements
+
 - [ ] Full test coverage
 - [ ] Performance optimization for very long scroll sessions
 - [ ] Better scroll position preservation during chapter unload

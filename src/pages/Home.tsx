@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Button } from '@/components/ui/button';
-import { Logo } from '@/components/logo';
-import { PWAInstallPrompt } from '@/components/pwa-install-prompt';
-import { BookOpen, Volume2, Bookmark } from 'lucide-react';
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { Logo } from "@/components/logo";
+import { PWAInstallPrompt } from "@/components/pwa-install-prompt";
+import { BookOpen, Volume2, Bookmark } from "lucide-react";
 
 interface LastPosition {
   testament: string;
@@ -18,7 +18,7 @@ export default function Home() {
 
   useEffect(() => {
     // Load last reading position from localStorage
-    const saved = localStorage.getItem('ortho-bible-last-position');
+    const saved = localStorage.getItem("ortho-bible-last-position");
     if (saved) {
       try {
         setLastPosition(JSON.parse(saved));
@@ -33,7 +33,7 @@ export default function Home() {
       navigate(`/${lastPosition.testament}/${lastPosition.book}/${lastPosition.chapter}`);
     } else {
       // Default to Matthew 1 if no saved position
-      navigate('/new/matthew/1');
+      navigate("/new/matthew/1");
     }
   };
 
@@ -48,19 +48,15 @@ export default function Home() {
                 <h1 className="text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight mb-3">
                   Orthodox Reader
                 </h1>
-                <p className="text-muted-foreground text-lg sm:text-xl">
-                  New King James Version
-                </p>
+                <p className="text-muted-foreground text-lg sm:text-xl">New King James Version</p>
               </div>
             </div>
 
-            <Button
-              onClick={handleReadNow}
-              size="lg"
-              className="text-md px-6 py-4 h-auto"
-            >
+            <Button onClick={handleReadNow} size="lg" className="text-md px-6 py-4 h-auto">
               {lastPosition ? (
-                <>Continue Reading · {lastPosition.bookName} {lastPosition.chapter}</>
+                <>
+                  Continue Reading · {lastPosition.bookName} {lastPosition.chapter}
+                </>
               ) : (
                 <>Read Now</>
               )}
@@ -105,7 +101,7 @@ export default function Home() {
       <PWAInstallPrompt />
 
       <footer className="py-6 text-center text-xs text-muted-foreground">
-        Orthodox Reader | built by orthofox | 2024-2025
+        Orthodox Reader | built by orthfx | 2024-2025
       </footer>
     </div>
   );

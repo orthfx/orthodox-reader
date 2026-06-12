@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react';
-import { Button } from '@/components/ui/button';
-import { Download, X } from 'lucide-react';
+import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Download, X } from "lucide-react";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
-  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 }
 
 export function PWAInstallPrompt() {
@@ -14,14 +14,15 @@ export function PWAInstallPrompt() {
 
   useEffect(() => {
     // Check if app is already installed (running in standalone mode)
-    const isStandalone = window.matchMedia('(display-mode: standalone)').matches ||
-                        (window.navigator as any).standalone ||
-                        document.referrer.includes('android-app://');
+    const isStandalone =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      (window.navigator as any).standalone ||
+      document.referrer.includes("android-app://");
 
     setIsInstalled(isStandalone);
 
     // Check if user previously dismissed the prompt
-    const dismissed = localStorage.getItem('pwa-install-dismissed');
+    const dismissed = localStorage.getItem("pwa-install-dismissed");
     if (dismissed) {
       setIsDismissed(true);
     }
@@ -29,21 +30,21 @@ export function PWAInstallPrompt() {
     // Listen for the beforeinstallprompt event
     const handler = (e: Event) => {
       e.preventDefault();
-      console.log('PWA: beforeinstallprompt event fired');
+      console.log("PWA: beforeinstallprompt event fired");
       setDeferredPrompt(e as BeforeInstallPromptEvent);
     };
 
-    window.addEventListener('beforeinstallprompt', handler);
+    window.addEventListener("beforeinstallprompt", handler);
 
     // Debug logging
-    console.log('PWA Install Prompt state:', {
+    console.log("PWA Install Prompt state:", {
       isStandalone,
       isDismissed: !!dismissed,
-      userAgent: navigator.userAgent
+      userAgent: navigator.userAgent,
     });
 
     return () => {
-      window.removeEventListener('beforeinstallprompt', handler);
+      window.removeEventListener("beforeinstallprompt", handler);
     };
   }, []);
 
@@ -53,14 +54,14 @@ export function PWAInstallPrompt() {
     deferredPrompt.prompt();
     const { outcome } = await deferredPrompt.userChoice;
 
-    if (outcome === 'accepted') {
+    if (outcome === "accepted") {
       setDeferredPrompt(null);
     }
   };
 
   const handleDismiss = () => {
     setIsDismissed(true);
-    localStorage.setItem('pwa-install-dismissed', 'true');
+    localStorage.setItem("pwa-install-dismissed", "true");
   };
 
   // Don't show if already installed, dismissed, or prompt not available

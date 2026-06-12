@@ -1,6 +1,6 @@
-import { useState, useRef, useEffect } from 'react';
-import { Play, Pause, Volume2, VolumeX } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { useState, useRef, useEffect } from "react";
+import { Play, Pause, Volume2, VolumeX } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface AudioPlayerProps {
   audioFile: string;
@@ -12,7 +12,15 @@ interface AudioPlayerProps {
   shouldAutoPlay?: boolean;
 }
 
-export function AudioPlayer({ audioFile, onTimeUpdate, onPlayingStateChange, currentVerse, unavailableMessage, initialTime, shouldAutoPlay }: AudioPlayerProps) {
+export function AudioPlayer({
+  audioFile,
+  onTimeUpdate,
+  onPlayingStateChange,
+  currentVerse,
+  unavailableMessage,
+  initialTime,
+  shouldAutoPlay,
+}: AudioPlayerProps) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
@@ -38,14 +46,14 @@ export function AudioPlayer({ audioFile, onTimeUpdate, onPlayingStateChange, cur
       setIsPlaying(false);
     };
 
-    audio.addEventListener('timeupdate', handleTimeUpdate);
-    audio.addEventListener('loadedmetadata', handleLoadedMetadata);
-    audio.addEventListener('ended', handleEnded);
+    audio.addEventListener("timeupdate", handleTimeUpdate);
+    audio.addEventListener("loadedmetadata", handleLoadedMetadata);
+    audio.addEventListener("ended", handleEnded);
 
     return () => {
-      audio.removeEventListener('timeupdate', handleTimeUpdate);
-      audio.removeEventListener('loadedmetadata', handleLoadedMetadata);
-      audio.removeEventListener('ended', handleEnded);
+      audio.removeEventListener("timeupdate", handleTimeUpdate);
+      audio.removeEventListener("loadedmetadata", handleLoadedMetadata);
+      audio.removeEventListener("ended", handleEnded);
     };
   }, [onTimeUpdate]);
 
@@ -69,17 +77,20 @@ export function AudioPlayer({ audioFile, onTimeUpdate, onPlayingStateChange, cur
 
         // Auto-play if requested
         if (shouldAutoPlay) {
-          audio.play().then(() => {
-            setIsPlaying(true);
-          }).catch(err => {
-            console.error('Auto-play failed:', err);
-          });
+          audio
+            .play()
+            .then(() => {
+              setIsPlaying(true);
+            })
+            .catch((err) => {
+              console.error("Auto-play failed:", err);
+            });
         }
       }
     };
 
-    audio.addEventListener('canplay', handleCanPlay);
-    return () => audio.removeEventListener('canplay', handleCanPlay);
+    audio.addEventListener("canplay", handleCanPlay);
+    return () => audio.removeEventListener("canplay", handleCanPlay);
   }, [initialTime, shouldAutoPlay]);
 
   const togglePlay = () => {
@@ -124,7 +135,7 @@ export function AudioPlayer({ audioFile, onTimeUpdate, onPlayingStateChange, cur
   const formatTime = (seconds: number) => {
     const mins = Math.floor(seconds / 60);
     const secs = Math.floor(seconds % 60);
-    return `${mins}:${secs.toString().padStart(2, '0')}`;
+    return `${mins}:${secs.toString().padStart(2, "0")}`;
   };
 
   return (
@@ -162,23 +173,13 @@ export function AudioPlayer({ audioFile, onTimeUpdate, onPlayingStateChange, cur
       {/* Controls */}
       <div className="flex items-center gap-4">
         {/* Play/Pause */}
-        <Button
-          onClick={togglePlay}
-          size="icon"
-          variant="default"
-          className="h-10 w-10"
-        >
+        <Button onClick={togglePlay} size="icon" variant="default" className="h-10 w-10">
           {isPlaying ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5" />}
         </Button>
 
         {/* Volume Controls */}
         <div className="flex items-center gap-2 flex-1">
-          <Button
-            onClick={toggleMute}
-            size="icon"
-            variant="ghost"
-            className="h-8 w-8"
-          >
+          <Button onClick={toggleMute} size="icon" variant="ghost" className="h-8 w-8">
             {isMuted || volume === 0 ? (
               <VolumeX className="h-4 w-4" />
             ) : (
